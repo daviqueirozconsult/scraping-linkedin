@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PublicProfileSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fullName": { "type": "string" },
+    "headline": { "type": "string" },
+    "currentCompany": { "type": ["string", "null"] },
+    "location": { "type": ["string", "null"] },
+    "connectionCount": { "type": ["integer", "null"] },
+    "profilePictureUrl": { "type": ["string", "null"], "format": "uri" },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": { "type": "string" },
+          "title": { "type": "string" },
+          "period": { "type": "string" }
+        },
+        "required": ["company", "title", "period"]
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "school": { "type": "string" },
+          "degree": { "type": ["string", "null"] },
+          "period": { "type": ["string", "null"] }
+        },
+        "required": ["school"]
+      }
+    },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "collectedAt": { "type": "string", "format": "date-time" }
+  },
+  "required": [
+    "fullName",
+    "headline",
+    "experiences",
+    "education",
+    "sourceUrl",
+    "collectedAt"
+  ]
+}
